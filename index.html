@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Safsata Türünü Bul</title>
+  <title>Ahlaki Temelleri Bul</title>
   <link rel="icon" type="image/x-icon" href="./gantep.ico?v=2">
 
   <style>
@@ -72,57 +71,71 @@
       margin: 0;
     }
 
-    /* YEDİ GÖRSEL BUTON - TEK SATIR */
+    .question {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 24px 0 8px;
+      line-height: 1.5;
+    }
+
+    .instruction {
+      color: #777;
+      font-size: 14px;
+      margin: 0 0 16px;
+    }
+
+    /* SEÇENEKLER */
 
     .options {
-      margin-top: 24px;
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 10px;
-      align-items: stretch;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .option {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 5px;
+      gap: 12px;
+      padding: 20px 15px;
+      min-height: 80px;
       border: 3px solid #ded5e1;
       border-radius: 12px;
       background: white;
+      color: #222;
       cursor: pointer;
-      min-width: 0;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: left;
       box-shadow: 0 3px 10px #0000000b;
-      transition:
-        border-color .2s,
-        background-color .2s,
-        transform .15s;
+      transition: all .2s ease;
     }
 
-    .option:not(:disabled):not(.wrong):hover {
+    .option:not(:disabled):hover {
       border-color: var(--mor);
       transform: translateY(-2px);
     }
 
-    .option:focus-visible,
-    .next:focus-visible {
-      outline: 3px solid #4b9aff;
-      outline-offset: 3px;
+    .option.selected {
+      border-color: var(--mor);
+      background: #f0e7f3;
     }
 
-    .option img {
-      display: block;
-      width: 100%;
-      height: 145px;
-      object-fit: contain;
+    .tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 25px;
+      height: 25px;
+      flex-shrink: 0;
+      border: 2px solid #ad9ab3;
+      border-radius: 5px;
+      font-size: 18px;
+      color: white;
     }
 
-    /* YANLIŞ CEVAP */
-
-    .option.wrong {
-      background: #ffdddd;
-      border-color: var(--kirmizi);
-      box-shadow: 0 0 0 2px #f5b5b5;
+    .option.selected .tick {
+      background: var(--mor);
+      border-color: var(--mor);
     }
 
     /* DOĞRU CEVAP */
@@ -133,14 +146,42 @@
       box-shadow: 0 0 0 2px #b8eac7;
     }
 
+    .option.correct .tick {
+      background: var(--yesil);
+      border-color: var(--yesil);
+    }
+
+    /* YANLIŞ CEVAP */
+
+    .option.wrong {
+      background: #ffdddd;
+      border-color: var(--kirmizi);
+      box-shadow: 0 0 0 2px #f5b5b5;
+    }
+
+    .option.wrong .tick {
+      background: var(--kirmizi);
+      border-color: var(--kirmizi);
+    }
+
     .option:disabled {
       cursor: default;
       opacity: 1;
     }
 
+    .option:focus-visible,
+    .next:focus-visible {
+      outline: 3px solid #4b9aff;
+      outline-offset: 3px;
+    }
+
+    /* BUTONLAR */
+
     .actions {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-top: 24px;
     }
 
@@ -158,6 +199,47 @@
     .next:disabled {
       background: #aaa4ae;
       cursor: not-allowed;
+    }
+
+    /* GERİ BİLDİRİM */
+
+    .feedback {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      line-height: 1.7;
+      background: white;
+    }
+
+    .feedback:empty {
+      display: none;
+    }
+
+    .feedback.error {
+      color: var(--kirmizi);
+      background: #fff0f0;
+      border-left: 5px solid var(--kirmizi);
+      font-weight: bold;
+    }
+
+    .feedback.success {
+      background: #f0fff3;
+      border-left: 5px solid var(--yesil);
+    }
+
+    .feedback h3 {
+      color: var(--yesil);
+      margin: 0 0 10px;
+    }
+
+    .feedback ul {
+      padding-left: 22px;
+      margin-bottom: 0;
+    }
+
+    .feedback li {
+      margin-bottom: 8px;
     }
 
     /* SONUÇ EKRANI */
@@ -188,24 +270,27 @@
       font-size: 24px !important;
     }
 
-    /* TABLET: TEK SATIR VE YATAY KAYDIRMA */
-
-    @media (max-width: 850px) {
-      .options {
-        grid-template-columns: repeat(7, minmax(112px, 1fr));
-        overflow-x: auto;
-        padding-bottom: 8px;
-        overscroll-behavior-x: contain;
-      }
-
-      .option img {
-        height: 120px;
-      }
+    .note {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 30px;
     }
 
-    /* TELEFON: TEK SATIR DÜZENİNİ KORU */
+    /* TABLET VE TELEFON */
 
-    @media (max-width: 550px) {
+    @media (max-width: 650px) {
+      .options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .option {
+        font-size: 14px;
+        padding: 12px 10px;
+        min-height: 70px;
+      }
+
       main {
         padding: 16px 12px 36px;
       }
@@ -215,25 +300,18 @@
       }
 
       .status {
-        padding: 13px 14px;
         font-size: 14px;
       }
 
+      .next {
+        font-size: 15px;
+        padding: 12px 18px;
+      }
+    }
+
+    @media (max-width: 350px) {
       .options {
-        grid-template-columns: repeat(7, 112px);
-        gap: 7px;
-      }
-
-      .option {
-        padding: 3px;
-        border-width: 2px;
-        border-radius: 9px;
-      }
-
-      .option img {
-        width: 100%;
-        height: 115px;
-        object-fit: contain;
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -246,7 +324,7 @@
   <!-- DURUM VE PUAN -->
 
   <section class="status">
-    <span id="counter">Durum 1 / 13</span>
+    <span id="counter">Durum 1 / 10</span>
     <span id="score">İlk denemede doğru: 0</span>
   </section>
 
@@ -262,19 +340,38 @@
       <p id="caseText"></p>
     </article>
 
-    <div id="options" class="options"></div>
+    <p class="question" id="question">
+      Bu durumda hangi ahlaki temeller belirgin biçimde devreye girmektedir?
+    </p>
+
+    <p class="instruction">
+      Bir veya birden fazla seçenek işaretleyebilirsiniz.
+    </p>
+
+    <div id="options" class="options"
+         role="group" aria-labelledby="question"></div>
 
     <div class="actions">
+
+      <button id="check" class="next" disabled>
+        Seçimlerimi Kontrol Et
+      </button>
+
       <button id="next" class="next" disabled>
         Sonraki
       </button>
+
     </div>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
 
   </section>
 
   <!-- SONUÇ -->
 
   <section id="finishScreen" class="finish">
+
+    <h2>Etkinlik Tamamlandı</h2>
 
     <p id="result"></p>
 
@@ -284,143 +381,159 @@
 
   </section>
 
+  <p class="note">
+    Not: Cevap anahtarı, durumlarda belirgin biçimde öne çıkan
+    ahlaki temellere göre hazırlanmıştır. Farklı yorumlar ve
+    gerekçeler sınıf tartışmasında değerlendirilebilir.
+  </p>
+
 </main>
 
 <script>
 
-  // YEDİ SAFSATA GÖRSELİ
+  // ALTI AHLAKİ TEMEL
 
   const types = [
     {
-      key: "bir-bilen",
-      name: "Bir Bilen",
-      image: "bir-bilen.png"
+      key: "ozen",
+      name: "Özen / Zarar"
     },
     {
-      key: "cogunluga-basvurma",
-      name: "Çoğunluğa Başvurma",
-      image: "cogunluga-basvurma.png"
+      key: "hakkaniyet",
+      name: "Hakkaniyet / Hile"
     },
     {
-      key: "duygulara-basvurma",
-      name: "Duygulara Başvurma",
-      image: "duygulara-basvurma.png"
+      key: "sadakat",
+      name: "Sadakat / İhanet"
     },
     {
-      key: "ispat-yukumlulugu",
-      name: "İspat Yükümlülüğü",
-      image: "ispat-yukumlulugu.png"
+      key: "otorite",
+      name: "Otorite / Yıkım"
     },
     {
-      key: "kaygan-zemin",
-      name: "Kaygan Zemin",
-      image: "kaygan-zemin.png"
+      key: "kutsallik",
+      name: "Kutsallık / Yozlaşma"
     },
     {
-      key: "yanlis-nedensellik",
-      name: "Yanlış Nedensellik (Post Hoc)",
-      image: "yanlis-nedensellik.png"
-    },
-    {
-      key: "safsata-yok",
-      name: "Safsata Yok",
-      image: "safsata-yok.png"
+      key: "ozgurluk",
+      name: "Özgürlük / Baskı"
     }
   ];
 
-  // 13 GÜNCEL DURUM
+  // 10 DURUM
 
   const situations = [
 
-    // DURUM 1 - BİR BİLEN
+    // DURUM 1
 
     {
-      text: "Bir üniversitede öğrencilerin ders başarılarını artırmak amacıyla yeni bir ölçme ve değerlendirme sistemi tartışılıyor. Toplantıda bir kurul üyesi, uluslararası alanda tanınan ve önemli bilimsel ödüller kazanmış bir fizikçinin de bu sistemi desteklediğini hatırlatarak bilimsel değerlendirmelerine uzun yıllardır güvenilen böyle bir araştırmacının olumlu görüşünün, uygulamanın benimsenmesi konusunda önemli bir dayanak oluşturduğunu savunuyor.",
-      answer: "bir-bilen"
+      text: "Bir fizyoterapist, meslektaşının bir hastaya yanlış egzersiz yaptırdığını fark ediyor. Hasta herhangi bir zarar görmemiş ve hata düzeltilmiş. Ancak olayın bildirilmemesi benzer hataların tekrarlanmasına yol açabilir. Ayrıca başka bir çalışan daha önce aynı tür hata nedeniyle uyarı almıştır. Hatayı yapan meslektaşı, geçmişte kendisine zor zamanlarında destek olmuş biridir. Fizyoterapist olayı yönetime bildirip bildirmemekte kararsız kalıyor.",
+
+      answers: {
+        ozen: "Gelecekte hastaların zarar görmesini önleme kaygısı.",
+        hakkaniyet: "Benzer hatalar yapan çalışanlara eşit muamele edilmesi gerekliliği.",
+        sadakat: "Geçmişte kendisine destek olmuş meslektaşını koruma ve ona vefa gösterme isteği."
+      }
     },
 
-    // DURUM 2 - YANLIŞ NEDENSELLİK
+    // DURUM 2
 
     {
-      text: "Bir belediye, şehir merkezindeki otobüs hatlarının sefer saatlerini yeniden düzenliyor. Uygulamadan sonraki üç ayda toplu taşıma kullanan yolcu sayısında %18 artış görülüyor. Aynı dönemde akaryakıt fiyatları yükseliyor ve şehir merkezindeki bazı yollar uzun süreli bakım çalışmaları nedeniyle özel araç trafiğine kapatılıyor. Ulaşım dairesi yöneticisi, yolcu sayısındaki artışın yeni sefer düzenine geçilmesinden hemen sonra gerçekleştiğine dikkat çekiyor. Bu gelişmeyi, yapılan düzenlemenin ulaşım alışkanlıkları üzerinde olumlu sonuçlar doğurduğunun önemli bir göstergesi olarak değerlendiriyor.",
-      answer: "yanlis-nedensellik"
+      text: "Bir rehabilitasyon merkezinde yalnızca bir hastaya daha ücretsiz tedavi verilebilecek. Hastalardan biri, geçirdiği kaza nedeniyle çalışamayan ve üç çocuğu olan bir baba. Diğeri ise tedavi sırasına daha önce girmiş, yalnız yaşayan emekli bir kadın. İki hastanın da tedaviye ihtiyaç düzeyi ve tedaviden beklenen yarar eşit. Bir fizyoterapist babanın ailesinin yaşayacağı sıkıntıları, diğer fizyoterapist ise kadının daha önce başvurmuş olmasını dikkate almak gerektiğini savunuyor.",
+
+      answers: {
+        ozen: "Babanın ve ailesinin yaşayabileceği sıkıntıları azaltma isteği.",
+        hakkaniyet: "Tedavi sırasına ve önceden belirlenmiş haklara uygun davranılması."
+      }
     },
 
-    // DURUM 3 - SAFSATA YOK
+    // DURUM 3
 
     {
-      text: "Bir üniversite kütüphanesinde çalışma alanlarının yetersiz olduğu yönünde öğrenci şikâyetleri artıyor. Yönetim, farklı fakültelerden öğrencilerin katıldığı bir anket düzenliyor ve özellikle sınav dönemlerinde sessiz çalışma alanlarına yönelik talebin yükseldiğini belirliyor. Bunun üzerine az kullanılan toplantı odalarından birinin belirli saatlerde bireysel çalışma alanına dönüştürülmesi öneriliyor. Yönetim, uygulamanın bir dönem denenmesini ve kullanım verilerine göre sürdürülüp sürdürülmeyeceğine karar verilmesini istiyor.",
-      answer: "safsata-yok"
+      text: "Bir kişi ölmeden önce bedenini bilimsel araştırmalarda ve eğitimde kullanılmak üzere bağışlamıştır. Anatomi dersi bittikten sonra bir öğrenci, kadavranın elini tutarak onunla şakalaşıyor. O sırada ortamda başka kimse bulunmuyor, görüntü kaydı alınmıyor ve kadavra fiziksel olarak zarar görmüyor. Öğrenci daha sonra bu olayı bir arkadaşına anlatıyor ve kimseye zarar vermediği için davranışında bir sorun olmadığını söylüyor. Arkadaşı ise insan bedeninin bu şekilde kullanılmasını kabul edilemez buluyor.",
+
+      answers: {
+        kutsallik: "Somut bir zarar oluşmasa bile insan bedeninin saygınlığının ihlal edildiği düşüncesi."
+      }
     },
 
-    // DURUM 4 - KAYGAN ZEMİN
+    // DURUM 4
 
     {
-      text: "Bir üniversitenin akademik kurulunda, çalışan öğrencilerin derslere devamını kolaylaştırmak amacıyla bazı teorik derslerin video kayıtlarının sınırlı süreyle erişime açılması öneriliyor. Kurul üyelerinden biri, başlangıçta yalnızca belirli dersler için düşünülen bu uygulamanın ilerleyen dönemlerde diğer derslere de yayılabileceğine dikkat çekiyor. Öğrencilerin zamanla kayıtları canlı derslerin yerine koymaya başlayacağını, bunun öğretim üyelerinin derslere yaklaşımını da değiştireceğini ve yüz yüze eğitimin giderek ikinci plana düşeceğini ifade ediyor. Bu nedenle önerinin uzun vadeli sonuçlarının dikkate alınmasını istiyor ve uygulamaya karşı çıkıyor.",
-      answer: "kaygan-zemin"
+      text: "Bir hasta fizyoterapistine tekrar yürüyüp yürüyemeyeceğini soruyor. Fizyoterapist bunun gerçekleşme ihtimalinin çok düşük olduğunu düşünüyor. Hastanın umudunu kaybetmesinden ve egzersizleri bırakmasından endişe ediyor. Ancak hasta, gelecekteki yaşamına ilişkin kararlarını gerçekçi bilgiler doğrultusunda vermek istediğini açıkça belirtmiştir. Fizyoterapist, hastasının iyiliğini düşündüğü için bazı bilgileri gizlemeyi değerlendirirken bunun hastanın kendisine duyduğu güveni de zedeleyebileceğini düşünüyor.",
+
+      answers: {
+        ozen: "Hastanın psikolojik iyilik hâlini ve tedavi motivasyonunu koruma isteği.",
+        hakkaniyet: "Hastayı yanıltmama, dürüst ve güvenilir davranma gerekliliği.",
+        ozgurluk: "Hastanın kendi yaşamı hakkında bilinçli ve bağımsız kararlar verebilmesi."
+      }
     },
 
-    // DURUM 5 - DUYGULARA BAŞVURMA
+    // DURUM 5
 
     {
-      text: "Bir belediye, yeni yapılacak spor merkezinin hangi mahallede kurulacağını belirlemek amacıyla nüfus yoğunluğu, ulaşım olanakları ve mevcut tesislerin kullanım oranlarını inceliyor. Toplantıda söz alan bir mahalle muhtarı, çocukluğunda spor yapacak bir yer bulamadığı için yaşadığı güçlükleri anlatıyor. Ardından mahallesindeki çocukların da benzer koşullarda büyüdüğünü belirterek merkezin kendi mahallelerinde kurulmasını talep ediyor.",
-      answer: "duygulara-basvurma"
+      text: "FTR öğrencilerinin büyük çoğunluğu, zor bir sınavın ertelenmesi için birlikte hareket etmeye karar veriyor. Bir öğrenci sınava hazır olduğunu ve bu karara katılmak istemediğini söylüyor. Arkadaşları, sınıfın birliğini bozmaması gerektiğini belirterek onu ortak dilekçeyi imzalamaya zorluyor. Öğrenci, öğretim üyesine giderek sınavın ertelenmesini istemediğini açıklıyor. Sınav ertelenmeyince arkadaşları onun sınıfa sırt çevirdiğini düşünüyor.",
+
+      answers: {
+        sadakat: "Sınıfın ortak kararına bağlılık ve grup dayanışmasını sürdürme beklentisi.",
+        ozgurluk: "Öğrencinin grup baskısına rağmen kendi görüşünü ifade edebilmesi."
+      }
     },
 
-    // DURUM 6 - İSPAT YÜKÜMLÜLÜĞÜ
+    // DURUM 6
 
     {
-      text: "Bir teknoloji firması, geliştirdiği yeni aydınlatma sisteminin çalışanların dikkatini ve zihinsel performansını belirgin biçimde artırdığını ileri sürüyor. Bu sistemi satın almayı planlayan kurumun satın alma birimi, bu iddiayı destekleyen bağımsız araştırmaları görmek istiyor. Bunun üzerine firma temsilcisi, sistemin performans üzerinde olumsuz bir etkisi olduğunu gösteren herhangi bir araştırmaya bugüne dek rastlanılmadığına dikkat çekiyor. Komisyonun bu konuda farklı bir değerlendirmesi varsa ilgili verileri sunabileceği, mevcut bilgiler ışığında sistemin satın alınmasında herhangi bir sakınca olmadığı bildiriliyor.",
-      answer: "ispat-yukumlulugu"
+      text: "Fiziksel engeli bulunan 20 yaşındaki bir genç, ihtiyaç duyduğu destek hizmetlerine erişebileceği başka bir şehirde bağımsız yaşamak istiyor. Annesi yıllardır onun bakımı için çalışmayı bırakmış ve sosyal hayatından vazgeçmiştir. Genç annesinin çabalarını takdir ediyor ancak onun kendi yaşamına sürekli müdahale etmesinden rahatsızlık duyuyor. Annesi ise oğlunun yeni hayatında çeşitli güçlüklerle karşılaşabileceğini ve aldığı bu kararın yıllardır yaptığı fedakârlıklara karşı vefasızlık olduğunu düşünüyor.",
+
+      answers: {
+        ozen: "Gencin yeni yaşamında karşılaşabileceği güçlüklerden korunması isteği.",
+        sadakat: "Aile bağlarının ve geçmişte yapılan fedakârlıklara karşı vefanın korunması.",
+        ozgurluk: "Yetişkin bireyin kendi yaşamına ilişkin bağımsız kararlar verebilmesi."
+      }
     },
 
-    // DURUM 7 - SAFSATA YOK
+    // DURUM 7
 
     {
-      text: "Bir rehabilitasyon merkezinde, hastaların ev egzersizlerini düzenli yapmalarını kolaylaştırmak amacıyla telefon üzerinden hatırlatma mesajları gönderilmeye başlanıyor. İlk dört haftanın sonunda bazı hastaların egzersizlere daha düzenli katıldığı, bazılarında ise belirgin bir değişiklik olmadığı görülüyor. Sorumlu fizyoterapist, bulguların uygulamanın yararlı olabileceğine işaret ederek uygulamanın daha geniş bir grupta karşılaştırmalı olarak değerlendirilmesini öneriyor.",
-      answer: "safsata-yok"
+      text: "Bir uygulama dersinde öğretim üyesi, öğrencilerden bir hareketi kendi gösterdiği biçimde yapmalarını istiyor. Bir öğrenci, hareketin belirli koşullarda sakatlanma riskini artırabileceğine ilişkin bir araştırma okuduğunu belirterek konuyu tartışmak istiyor. Öğretim üyesi konunun tartışılmasını istemediğini ve öğrenci bir kez daha söz alırsa onu dersten çıkaracağını söylüyor. Öğrenci, ileride hastalara zarar verebilecek bir uygulamayı sorgulamadan öğrenmek istemediğini belirterek itirazını sürdürüyor.",
+
+      answers: {
+        ozen: "Hastaların gelecekte zarar görmesini önleme kaygısı.",
+        otorite: "Öğretim üyesinin konumuna, yetkisine ve ders düzenine saygı gösterilmesi beklentisi.",
+        ozgurluk: "Öğrencinin baskı ve yaptırım tehdidine rağmen görüşünü açıklama isteği."
+      }
     },
 
-    // DURUM 8 - ÇOĞUNLUĞA BAŞVURMA
+    // DURUM 8
 
     {
-      text: "Bir rehabilitasyon merkezinde kronik bel ağrısı olan hastalar için kullanılacak egzersiz yöntemleri tartışılıyor. Merkez yöneticisi, belirli bir egzersiz programının ülkedeki çok sayıda rehabilitasyon merkezinde uygulandığını ve fizyoterapistlerin büyük bölümünün bu yöntemi tercih ettiğini belirtiyor. Toplantıda bazı uzmanlar, farklı yöntemlerin etkinliğine ilişkin araştırmaların karşılaştırılmasını öneriyor. Yönetici ise bu çapta benimsenmiş bir programın diğer seçeneklere göre daha başarılı sonuçlar vereceğini ve merkezin bu yöntemi tercih etmesinin yerinde olacağını savunuyor.",
-      answer: "cogunluga-basvurma"
+      text: "Bir fizyoterapist, tedavi edeceği hastanın geçmişte ağır bir şiddet suçu işlediğini öğreniyor. Hasta cezasını tamamlamış ve artık kimse için bilinen bir tehdit oluşturmuyor. Fizyoterapist, suçun mağdurlarının yaşadığı acıları düşünerek bu hastaya hizmet vermek istemiyor. Bir meslektaşı ise kişinin geçmişinden bağımsız olarak diğer hastalarla aynı muameleyi hak ettiğini ve mevcut sağlık gereksinimlerinin göz ardı edilmemesi gerektiğini savunuyor.",
+
+      answers: {
+        ozen: "Hem suçun mağdurlarının yaşadığı acılara hem de hastanın mevcut sağlık gereksinimlerine yönelik duyarlılık.",
+        hakkaniyet: "Cezasını tamamlamış bir kişinin diğer hastalarla eşit muamele görmesi gerektiği düşüncesi."
+      }
     },
 
-    // DURUM 9 - KAYGAN ZEMİN
+    // DURUM 9
 
     {
-      text: "Bir hastanenin fizyoterapi biriminde, hastaların ev egzersiz programlarını belirlerken kişisel tercihlerini de dikkate almak amacıyla bazı hareketler arasında seçim yapmalarına izin verilmesi öneriliyor. Birim sorumlusu, başlangıçta belirli hareketlerle sınırlı tutulan bu seçimin zamanla hastaların tedavi programının diğer bölümleri üzerinde de söz sahibi olmak istemelerine yol açabileceğini belirtiyor. Böyle bir gelişmenin klinik kararların uygulanmasını güçleştireceğini ve standart rehabilitasyon yaklaşımlarının zaman içinde önemini kaybedebileceğini düşünüyor. Bu gerekçelerle önerinin kabul edilmesini uygun bulmuyor.",
-      answer: "kaygan-zemin"
+      text: "Bir FTR öğrencisi, eğitimde artık kullanılmayan ve çöpe atılacak olan temiz anatomik organ modellerini bölümün izniyle alıyor. Bunlardan sıra dışı dekoratif eşyalar yaparak internet üzerinden satıyor. Elde ettiği paranın tamamını rehabilitasyona ihtiyaç duyan çocuklara bağışlıyor. Bazı öğrenciler bu girişimi yararlı bulurken bazıları, herhangi bir zarar oluşmasa bile insan bedenini temsil eden nesnelerin bu şekilde kullanılmasını insan bedenine yönelik bir saygısızlık olarak değerlendiriyor.",
+
+      answers: {
+        ozen: "Rehabilitasyona ihtiyaç duyan çocukların yaşam koşullarını iyileştirme isteği.",
+        kutsallik: "İnsan bedenini temsil eden nesnelerin saygınlığının korunması gerektiği düşüncesi."
+      }
     },
 
-    // DURUM 10 - YANLIŞ NEDENSELLİK
+    // DURUM 10
 
     {
-      text: "Bir hastanede, düşme riskini azaltmak amacıyla rehabilitasyon salonlarının zemin kaplamaları değiştiriliyor. Yeni kaplamaların kullanılmaya başlanmasından sonraki altı ayda hasta düşmelerinde belirgin bir azalma kaydediliyor. Ancak aynı dönemde hastaların gözetiminden sorumlu personel sayısı artırılıyor ve düşme riski yüksek hastalar için yeni takip prosedürleri uygulanıyor. Hastane yöneticisi, düşmelerdeki azalmanın zemin değişikliğinin ardından ortaya çıktığını vurgulayarak bu sonucu, yapılan yatırımın beklenen yararları sağladığının bir göstergesi olarak değerlendiriyor.",
-      answer: "yanlis-nedensellik"
-    },
+      text: "Bir FTR bölümünde yalnızca bir öğrenciye yurt dışında eğitim fırsatı sunulacak. En yüksek not ortalamasına sahip öğrenci, ailesinin maddi imkânları sayesinde özel eğitimler almıştır. İkinci sıradaki öğrenci ise eğitim masraflarını karşılamak için geceleri çalışmış ve daha kısıtlı imkânlarla neredeyse aynı başarıyı göstermiştir. Değerlendirme komisyonunun bir üyesi en yüksek başarıyı ödüllendirmek gerektiğini, diğer üyesi ise öğrencilerin eğitim olanaklarına erişimindeki farklılıkların da dikkate alınması gerektiğini savunuyor.",
 
-    // DURUM 11 - İSPAT YÜKÜMLÜLÜĞÜ
-
-    {
-      text: "Bir fizyoterapi merkezinde, yeni geliştirilen bir cihazın kas iyileşmesini mevcut yöntemlerden daha fazla hızlandırdığı iddia ediliyor. Merkezde çalışan bir fizyoterapist, cihazın üstünlüğünü gösteren kontrollü araştırmalar bulunmadığını belirterek iddianın dayanağını soruyor. Cihazı savunan meslektaşı ise daha iyi bir cihaz varsa onu kullanabileceğini söylüyor. Şimdiye dek kimsenin bu cihazın diğer yöntemlerden daha etkisiz olduğunu gösteren bir araştırma sunmadığını belirterek cihazı kullanmamak için yeterli bir sebep olmadığını ileri sürüyor.",
-      answer: "ispat-yukumlulugu"
-    },
-
-    // DURUM 12 - SAFSATA YOK
-
-    {
-      text: "Bir üniversitenin fizyoterapi bölümünde, kronik diz ağrısı yaşayan hastalar için uzaktan takip uygulamalarının yaygınlaştırılması tartışılıyor. Bir öğretim üyesi, bu yöntemin geleneksel yüz yüze takipten daha etkili olduğuna ilişkin yeterli karşılaştırmalı veri bulunmadığını belirtiyor. Başka bir akademisyen ise yöntemi destekleyen kişinin uluslararası düzeyde tanınmış bir ortopedi cerrahı olduğunu, uzun yıllardır kas-iskelet sistemi hastalıklarıyla ilgilendiğini ve tıp dünyasında saygın bir konuma sahip olduğunu hatırlatıyor. Böyle bir hekimin mesleki deneyimlerine dayanan değerlendirmesinin, yöntemin etkinliği konusunda karar vermek için önemli bir gösterge olduğunu savunuyor.",
-      answer: "safsata-yok"
-    },
-
-    // DURUM 13 - DUYGULARA BAŞVURMA
-
-    {
-      text: "Bir hastanenin yönetim toplantısında, taburcu edilen hastalara sağlanan evde rehabilitasyon hizmetlerinin nasıl genişletileceği tartışılıyor. Yöneticiler, personel kapasitesi, hasta gereksinimleri ve maliyetlere ilişkin farklı seçenekleri değerlendiriyor. Toplantıya katılan bir temsilci, hareket kısıtlılığı nedeniyle evinden çıkamayan yaşlı bir hastanın yaşadığı yalnızlığı ve çaresizliği ayrıntılı biçimde anlatıyor. Bu hastanın yakınlarının yaşadığı üzüntüden de söz ederek katılımcılardan benzer durumda kendi ailelerinden birinin bulunduğunu düşünmelerini istiyor. Anlattığı örneğin hizmetlerin planlanmasında yol gösterici olması gerektiğini belirterek bütün hastalara aynı sıklıkta ev ziyareti yapılmasını savunuyor.",
-      answer: "duygulara-basvurma"
+      answers: {
+        hakkaniyet: "Başarıya göre ödüllendirme ile fırsat eşitliği, hakkaniyet temelinin iki farklı yorumudur."
+      }
     }
 
   ];
@@ -432,24 +545,32 @@
   let attemptedWrong = false;
   let solved = false;
 
+  const selected = new Set();
+
   const counter = document.getElementById("counter");
   const score = document.getElementById("score");
   const barFill = document.getElementById("barFill");
   const caseText = document.getElementById("caseText");
   const options = document.getElementById("options");
+  const check = document.getElementById("check");
   const next = document.getElementById("next");
+  const feedback = document.getElementById("feedback");
 
   // DURUMU GÖSTER
 
   function showSituation() {
 
+    selected.clear();
+
     solved = false;
     attemptedWrong = false;
+
+    check.disabled = true;
     next.disabled = true;
 
     next.textContent =
       index === situations.length - 1
-        ? "Sonucu Gör →"
+        ? "Sonucu Gör"
         : "Sonraki";
 
     counter.textContent =
@@ -463,78 +584,224 @@
 
     caseText.textContent = situations[index].text;
 
+    feedback.innerHTML = "";
+    feedback.className = "feedback";
+
     options.replaceChildren();
 
-    types.forEach(type => {
+    types.forEach((type, i) => {
 
       const button = document.createElement("button");
+
       button.type = "button";
       button.className = "option";
-      button.setAttribute("aria-label", type.name);
-      button.title = type.name;
+      button.dataset.key = type.key;
 
-      const img = document.createElement("img");
-      img.src = type.image;
-      img.alt = type.name;
+      button.setAttribute("aria-pressed", "false");
 
-      button.append(img);
+      const tick = document.createElement("span");
+      tick.className = "tick";
+      tick.setAttribute("aria-hidden", "true");
+
+      const label = document.createElement("span");
+
+      label.textContent =
+        `${String.fromCharCode(65 + i)}) ${type.name}`;
+
+      button.append(tick, label);
 
       button.addEventListener("click", () => {
-        choose(type.key, button);
+        choose(type.key, button, tick);
       });
 
       options.append(button);
 
     });
+
   }
 
-  // CEVAP KONTROLÜ
+  // SEÇENEĞİ İŞARETLE VEYA KALDIR
 
-  function choose(key, button) {
+  function choose(key, button, tick) {
 
     if (solved) return;
 
-    const correctAnswer = situations[index].answer;
+    if (selected.has(key)) {
 
-    // YANLIŞ: KIRMIZI YANIP SÖNER
+      selected.delete(key);
 
-    if (key !== correctAnswer) {
+      button.classList.remove("selected");
+
+      button.setAttribute("aria-pressed", "false");
+
+      tick.textContent = "";
+
+    } else {
+
+      selected.add(key);
+
+      button.classList.add("selected");
+
+      button.setAttribute("aria-pressed", "true");
+
+      tick.textContent = "✓";
+
+    }
+
+    [...options.children].forEach(option => {
+
+      option.classList.remove("correct", "wrong");
+
+    });
+
+    feedback.innerHTML = "";
+    feedback.className = "feedback";
+
+    check.disabled = selected.size === 0;
+
+  }
+
+  // CEVAPLARI KONTROL ET
+
+  function checkAnswers() {
+
+    if (solved || selected.size === 0) return;
+
+    const answers = situations[index].answers;
+
+    const correctKeys = Object.keys(answers);
+
+    const wrongSelections =
+      [...selected].filter(
+        key => !correctKeys.includes(key)
+      );
+
+    const missingSelections =
+      correctKeys.filter(
+        key => !selected.has(key)
+      );
+
+    // SEÇENEKLERİ RENKLENDİR
+
+    [...options.children].forEach(button => {
+
+      const key = button.dataset.key;
+
+      button.classList.remove("correct", "wrong");
+
+      if (selected.has(key)) {
+
+        if (correctKeys.includes(key)) {
+
+          button.classList.add("correct");
+
+        } else {
+
+          button.classList.add("wrong");
+
+        }
+
+      }
+
+    });
+
+    // YANLIŞ VEYA EKSİK CEVAP
+
+    if (
+      wrongSelections.length > 0 ||
+      missingSelections.length > 0
+    ) {
 
       attemptedWrong = true;
 
-      button.classList.add("wrong");
-
-      clearTimeout(button.flashTimer);
-
-      button.flashTimer = setTimeout(() => {
-        button.classList.remove("wrong");
-      }, 750);
-
       next.disabled = true;
 
+      feedback.className = "feedback error";
+
+      if (
+        wrongSelections.length > 0 &&
+        missingSelections.length > 0
+      ) {
+
+        feedback.textContent =
+          "Bazı seçimleriniz yanlış, bazı ahlaki temeller ise eksik. Seçimlerinizi yeniden değerlendirin.";
+
+      } else if (wrongSelections.length > 0) {
+
+        feedback.textContent =
+          "İşaretlediğiniz seçeneklerden bazıları bu durumda beklenen ahlaki temeller arasında değildir.";
+
+      } else {
+
+        feedback.textContent =
+          "İşaretlediğiniz temeller doğru, ancak eksik seçim var. Durumu yeniden değerlendirin.";
+
+      }
+
       return;
+
     }
 
-    // DOĞRU: YEŞİL KALIR
+    // TÜM CEVAPLAR DOĞRU
 
     solved = true;
 
     if (!attemptedWrong) {
-      firstTryCorrect++;
-    }
 
-    button.classList.remove("wrong");
-    button.classList.add("correct");
+      firstTryCorrect++;
+
+    }
 
     score.textContent =
       `İlk denemede doğru: ${firstTryCorrect}`;
 
-    [...options.children].forEach(option => {
-      option.disabled = true;
+    barFill.style.width =
+      `${(index + 1) / situations.length * 100}%`;
+
+    [...options.children].forEach(button => {
+
+      button.disabled = true;
+
     });
 
+    check.disabled = true;
     next.disabled = false;
+
+    // DOĞRU CEVAPLARIN GEREKÇELERİ
+
+    feedback.className = "feedback success";
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = "Doğru! Ahlaki temeller ve gerekçeleri:";
+
+    const list = document.createElement("ul");
+
+    types.forEach(type => {
+
+      if (correctKeys.includes(type.key)) {
+
+        const item = document.createElement("li");
+        const bold = document.createElement("strong");
+
+        bold.textContent = type.name + ": ";
+
+        item.append(
+          bold,
+          document.createTextNode(answers[type.key])
+        );
+
+        list.append(item);
+
+      }
+
+    });
+
+    feedback.replaceChildren(heading, list);
+
   }
+
+  check.addEventListener("click", checkAnswers);
 
   // SONRAKİ DURUM
 
@@ -558,6 +825,7 @@
       showResult();
 
     }
+
   });
 
   // SONUÇ EKRANI
@@ -595,6 +863,7 @@
       top: 0,
       behavior: "smooth"
     });
+
   }
 
   // YENİDEN BAŞLA
@@ -607,7 +876,10 @@
       attemptedWrong = false;
       solved = false;
 
+      selected.clear();
+
       document.getElementById("game").style.display = "block";
+
       document.getElementById("finishScreen").style.display = "none";
 
       showSituation();
